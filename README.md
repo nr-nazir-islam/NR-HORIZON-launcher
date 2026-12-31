@@ -1,25 +1,25 @@
 # NR Gaming Studio — NR-HORIZON Website
 
-Official landing page for NR-HORIZON by NR Gaming Studio.
+Official landing page and Android APK download page for NR-HORIZON.
 
-## Features
-- Responsive, dark racing-inspired landing page.
-- Project overview and studio branding.
-- Links to the main game repository, Actions and releases.
-- Automatically checks the latest GitHub Release for an APK asset and displays a download link when available.
-- GitHub Pages deployment workflow.
+## Deployment
 
-## Deploy with GitHub Pages
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, select **GitHub Actions** as the source.
-3. Push to `main` or manually run **Deploy NR Gaming Studio Website** from the Actions tab.
-4. GitHub Pages will publish the site at the URL shown in the workflow deployment environment.
+This repository uses **GitHub Pages** (not Firebase Hosting).
 
-## APK download source
-The website checks:
+1. GitHub Actions runs automatically after every push to `main`.
+2. The workflow configures GitHub Pages, validates `index.html`, and deploys the site.
+3. The deployed URL is available under **Settings → Pages** and in the successful workflow's deployment environment.
+
+## Android APK downloads
+
+The website checks the latest published release in:
+
 https://github.com/nr-nazir-islam/NR-HORIZON/releases/latest
 
-It only enables direct APK download when the latest published release contains an `.apk` asset. Otherwise it links to the releases page.
+The NR-HORIZON Android CI workflow publishes successful builds from pushes to `main` as prereleases, so the website can show the latest APK automatically. Version tags (`v*`) publish normal releases.
 
-## Important
-The website does not claim the game is fully released. Availability and features are described as work in progress. Before distributing the game, verify that all included game assets are original or properly licensed.
+A build artifact in GitHub Actions is not the same as a public release asset. The website links to a downloadable APK only after a release containing `NR-HORIZON.apk` is published.
+
+## Project status
+
+NR-HORIZON is an independent game project built with Godot 3.5.3. Check the release notes before installing a build.
