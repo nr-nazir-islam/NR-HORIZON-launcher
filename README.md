@@ -1,25 +1,28 @@
 # NR Gaming Studio — NR-HORIZON Website
 
-Official landing page and Android APK download page for NR-HORIZON.
+Official landing page and public Android APK download page for NR-HORIZON.
 
 ## Deployment
 
-This repository uses **GitHub Pages** (not Firebase Hosting).
+This repository uses **GitHub Pages**. The GitHub Actions workflow enables Pages, validates `index.html`, and deploys the site after pushes to `main`.
 
-1. GitHub Actions runs automatically after every push to `main`.
-2. The workflow configures GitHub Pages, validates `index.html`, and deploys the site.
-3. The deployed URL is available under **Settings → Pages** and in the successful workflow's deployment environment.
+The published URL appears in the successful **Deploy NR Gaming Studio Website** workflow under its deployment environment.
 
-## Android APK downloads
+## Public APK publishing
 
-The website checks the latest published release in:
+The website reads releases from this public repository:
 
-https://github.com/nr-nazir-islam/NR-HORIZON/releases/latest
+https://github.com/nr-nazir-islam/NR-HORIZON-launcher/releases
 
-The NR-HORIZON Android CI workflow publishes successful builds from pushes to `main` as prereleases, so the website can show the latest APK automatically. Version tags (`v*`) publish normal releases.
+The game source repository is private. To publish each successful Android build here automatically:
 
-A build artifact in GitHub Actions is not the same as a public release asset. The website links to a downloadable APK only after a release containing `NR-HORIZON.apk` is published.
+1. Create a GitHub fine-grained personal access token with access only to `nr-nazir-islam/NR-HORIZON-launcher` and **Contents: Read and write** permission.
+2. In the private `NR-HORIZON` repository, open **Settings → Secrets and variables → Actions → New repository secret**.
+3. Name the secret `NR_LAUNCHER_RELEASE_TOKEN` and paste the token as its value.
+4. Push to `main` or run the Android workflow. Successful main-branch builds are published as prereleases; `v*` tags publish normal releases.
+
+The launcher detects the latest release asset ending in `.apk` and updates its download link automatically. Without the secret, APK builds still upload as private-repository Actions artifacts, but cannot be published to this public download page.
 
 ## Project status
 
-NR-HORIZON is an independent game project built with Godot 3.5.3. Check the release notes before installing a build.
+NR-HORIZON is an independent game project built with Godot 3.5.3. Check release notes before installing a build.
