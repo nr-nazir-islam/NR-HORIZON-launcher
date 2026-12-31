@@ -1,0 +1,16 @@
+{
+  "hosting": {
+    "site": "nr-horizon-launcher",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      ".git/**",
+      ".github/**",
+      "node_modules/**",
+      "**/.*"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false
+  }
+}
