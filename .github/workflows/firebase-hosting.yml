@@ -23,5 +23,5 @@ jobs:
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}'
-          projectId: nr-horizon-launch
+          projectId: nr-horizon-launcher
           channelId: live
