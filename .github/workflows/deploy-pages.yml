@@ -21,17 +21,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Configure and enable GitHub Pages
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Validate website
         run: |
           set -euo pipefail
           test -s index.html
           grep -q 'NR-HORIZON' index.html
-          grep -q 'api.github.com/repos/nr-nazir-islam/NR-HORIZON/releases/latest' index.html
+          grep -q 'api.github.com/repos/nr-nazir-islam/NR-HORIZON-launcher/releases/latest' index.html
           echo "Website files validated."
 
       - name: Upload Pages artifact
