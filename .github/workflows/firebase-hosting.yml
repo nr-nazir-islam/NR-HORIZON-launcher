@@ -1,4 +1,5 @@
-name: Deploy NR Gaming Studio website to Firebase Hosting
+
+name: NR HORIZON - Firebase Auto Deploy
 
 on:
   push:
@@ -11,29 +12,16 @@ permissions:
 
 jobs:
   deploy:
+    name: Deploy NR HORIZON
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Deploy to Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
         with:
-          node-version: 20
-
-      - name: Install Firebase CLI
-        run: npm install --global firebase-tools
-
-      - name: Authenticate with Firebase service account
-        env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: |
-          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
-            echo "Missing GitHub Actions secret: FIREBASE_SERVICE_ACCOUNT"
-            exit 1
-          fi
-          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
-          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-service-account.json" >> "$GITHUB_ENV"
-
-      - name: Deploy website
-        run: firebase deploy --only hosting --project nr-horizon-launcher --non-interactive
+          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}'
+          projectId: nr-horizon-launch
+          channelId: live
