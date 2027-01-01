@@ -37,12 +37,12 @@ async function loadRelease(){
   if(!apk) throw new Error('Latest release has no APK asset yet');
   statusEl.textContent='● APK AVAILABLE';statusEl.style.color='#16b8ff';
   infoEl.textContent=(release.name||release.tag_name)+' · '+(apk.size/1048576).toFixed(1)+' MB';
-  button.href=apk.browser_download_url;button.textContent='Download APK ↓';button.setAttribute('download',apk.name);
+  button.href='/api/download';button.textContent='Download APK ↓';button.removeAttribute('aria-disabled');button.setAttribute('download',apk.name);
   note.textContent='Published '+new Date(release.published_at).toLocaleDateString()+' · '+release.tag_name;
  }catch(error){
   statusEl.textContent='● RELEASE PENDING';statusEl.style.color='#f0c36a';
   infoEl.textContent='No downloadable APK is published at the moment.';
-  button.href='https://github.com/'+OWNER+'/'+REPO+'/releases';button.textContent='Check release page ↗';button.removeAttribute('download');
+  button.href='#download';button.textContent='APK not available yet';button.removeAttribute('download');button.setAttribute('aria-disabled','true');
   note.textContent=error.message+'. Please check back later.';
  }
 }
