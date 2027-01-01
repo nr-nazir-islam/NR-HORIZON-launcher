@@ -1,28 +1,27 @@
-# NR Gaming Studio — NR-HORIZON Website
+# NR HORIZON — Official Game Website
 
-Official landing page and public Android APK download page for NR-HORIZON.
+Official landing page and Android APK download page for **NR HORIZON** by NR Gaming Studio.
 
-## Deployment
+## Deploy to Vercel
 
-This repository uses **GitHub Pages**. The GitHub Actions workflow enables Pages, validates `index.html`, and deploys the site after pushes to `main`.
+1. Open https://vercel.com/new and sign in with GitHub.
+2. Import `nr-nazir-islam/NR-HORIZON-launcher`.
+3. Keep **Framework Preset: Other**.
+4. Set **Build Command** to empty and **Output Directory** to `.`.
+5. Click **Deploy**.
 
-The published URL appears in the successful **Deploy NR Gaming Studio Website** workflow under its deployment environment.
+The site is a static HTML project; no build step or environment variables are required. Every push to the connected branch will trigger a new Vercel deployment.
 
-## Public APK publishing
+## Android APK delivery
 
-The website reads releases from this public repository:
+The website automatically checks the latest public GitHub Release in this repository and displays the APK download link, version, publication date and file size.
 
-https://github.com/nr-nazir-islam/NR-HORIZON-launcher/releases
+The APK binary is published as a GitHub Release asset, not bundled into the Vercel deployment. This keeps the Vercel site lightweight while users can download the APK directly from the website.
 
-The game source repository is private. To publish each successful Android build here automatically:
+The private game repository `nr-nazir-islam/NR-HORIZON` already contains a build workflow configured to publish successful APK builds to this public launcher repository. For that publishing step, add a fine-grained GitHub token as the `NR_LAUNCHER_RELEASE_TOKEN` Actions secret in the private game repository. The token needs **Contents: Read and write** access to `nr-nazir-islam/NR-HORIZON-launcher`.
 
-1. Create a GitHub fine-grained personal access token with access only to `nr-nazir-islam/NR-HORIZON-launcher` and **Contents: Read and write** permission.
-2. In the private `NR-HORIZON` repository, open **Settings → Secrets and variables → Actions → New repository secret**.
-3. Name the secret `NR_LAUNCHER_RELEASE_TOKEN` and paste the token as its value.
-4. Push to `main` or run the Android workflow. Successful main-branch builds are published as prereleases; `v*` tags publish normal releases.
+## Project
 
-The launcher detects the latest release asset ending in `.apk` and updates its download link automatically. Without the secret, APK builds still upload as private-repository Actions artifacts, but cannot be published to this public download page.
-
-## Project status
-
-NR-HORIZON is an independent game project built with Godot 3.5.3. Check release notes before installing a build.
+- Engine: Godot 3.5.3
+- Platform: Android
+- Studio: NR Gaming Studio
