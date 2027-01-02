@@ -1,6 +1,6 @@
 // Vercel Node.js function: stream the latest APK through the NR HORIZON website domain.
 const OWNER = 'nr-nazir-islam';
-const REPO = 'NR-HORIZON-launcher';
+const REPO = 'NR-HORIZON';
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
