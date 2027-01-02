@@ -1,6 +1,6 @@
 # NR HORIZON — Official Game Website
 
-Official landing page and Android APK download page for **NR HORIZON** by NR Gaming Studio.
+Official landing page and Android APK download page for **NR HORIZON** by NR Soft.
 
 ## Deploy to Vercel
 
@@ -24,4 +24,4 @@ The private game repository `nr-nazir-islam/NR-HORIZON` already contains a build
 
 - Engine: Godot 3.5.3
 - Platform: Android
-- Studio: NR Gaming Studio
+- Studio: NR Soft
